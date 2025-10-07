@@ -16,7 +16,6 @@
 
     * {
       box-sizing: border-box;
-      scroll-behavior: smooth;
     }
 
     body {
@@ -25,6 +24,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      scroll-behavior: smooth; /* Smooth scroll nativo */
     }
 
     header {
@@ -51,6 +51,7 @@
       backdrop-filter: blur(10px);
       text-align: center;
       padding: 10px 0;
+      z-index: 1000;
     }
 
     nav a {
@@ -69,6 +70,14 @@
       max-width: 1000px;
       margin: 60px auto;
       padding: 0 20px;
+      opacity: 0; /* Inicialmente invisible */
+      transform: translateY(50px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     h2 {
@@ -144,11 +153,12 @@
       border-radius: 8px;
       font-weight: 600;
       border: 1px solid #2d2d31;
-      transition: background 0.3s;
+      transition: background 0.3s, transform 0.3s;
     }
 
     .skill:hover {
       background: #1f1f22;
+      transform: scale(1.05);
     }
 
     .contact {
@@ -243,5 +253,18 @@
     <p>&copy; 2025 Silas — Desarrollado con pasión y buen café ☕</p>
   </footer>
 
+  <script>
+    // Fade-in al hacer scroll
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
 </body>
 </html>
